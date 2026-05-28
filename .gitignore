@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+*.egg-info/
+
+# Project artefacts
+work/
+samples/*.mp4
+samples/*.mov
+samples/*.mkv
+samples/*.wav
+*.transcript.json
+*.edl.json
+*.fcpxml
+*.edl
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+
+# Secrets
+.env

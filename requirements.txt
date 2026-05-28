@@ -1,0 +1,40 @@
+# ---- Stage 1 core ----
+# faster-whisper: Whisper inference via CTranslate2. 4x faster than openai-whisper on CPU.
+faster-whisper==1.0.3
+# requests: faster-whisper 1.0.3 imports `requests` directly in its utils
+# but forgets to declare it as a hard dependency, so we pin it ourselves.
+requests>=2.31
+
+# ---- Stage 2: LLM analysis (pick one or both) ----
+# google-generativeai: official Gemini SDK. Free tier — recommended.
+google-generativeai>=0.8.0
+# anthropic: official Claude API SDK. Optional, paid.
+anthropic>=0.39.0
+# python-dotenv: load API keys from .env so they aren't in shell history
+python-dotenv>=1.0.1
+
+# ---- Stage 3: Streamlit UI ----
+# A single-file Python UI framework — no Node, no React, no build step.
+streamlit>=1.30
+# pywebview: wraps the Streamlit UI in a native macOS/Windows window
+# so the app feels desktop-native (no browser chrome).
+pywebview>=5.0
+
+# ---- Stage 5: Visual scene analysis (CLIP) ----
+# sentence-transformers pulls torch + clip-ViT-B-32 (~600 MB one-time).
+# Use is fully OPTIONAL — the app gracefully degrades to text-only when
+# this isn't installed.
+sentence-transformers>=2.7
+# Used to k-means cluster CLIP embeddings.
+scikit-learn>=1.4
+
+# ---- Tests ----
+pytest==8.2.0
+
+# ---- Stage 2 alternatives (uncomment if you want OpenAI too) ----
+# openai>=1.30.0
+
+# ---- Stage 3+ ----
+# fastapi==0.111.0
+# uvicorn[standard]==0.30.0
+# python-multipart==0.0.9  # FastAPI file uploads
